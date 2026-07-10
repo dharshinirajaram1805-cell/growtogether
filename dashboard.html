@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Study Rooms Dashboard</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+GLOBAL STYLES
+========================= */
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:'Inter',sans-serif;
+  /*color:#111827;*/
+  overflow-x:hidden;
+}
+
+/* =========================
+FRAMER BACKGROUND
+========================= */
+
+.bg{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  overflow:hidden;
+}
+
+.bg iframe{
+  width:100%;
+  height:100%;
+  border:none;
+}
+
+/* =========================
+MAIN LAYOUT
+========================= */
+
+.container{
+  display:flex;
+  min-height:100vh;
+  position:relative;
+  z-index:1;
+
+  /* glass effect so background shows */
+  background:rgba(245,247,255,0.75);
+  backdrop-filter: blur(10px);
+}
+
+#sidebar{
+  width:250px;
+  flex-shrink:0;
+}
+
+.main{
+  flex:1;
+  padding:25px;
+  overflow:auto;
+}
+
+/* =========================
+HEADER
+========================= */
+
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:25px;
+}
+
+.header h1{
+  font-size:26px;
+}
+
+/* =========================
+BUTTON
+========================= */
+
+.btn{
+  border:none;
+  padding:12px 18px;
+  border-radius:12px;
+  color:white;
+  font-weight:700;
+  cursor:pointer;
+  background:linear-gradient(135deg,#00d4ff,#7c3aed);
+}
+
+/* =========================
+CARDS
+========================= */
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+
+.card{
+  background:white;
+  padding:20px;
+  border-radius:18px;
+  box-shadow:0 10px 25px rgba(0,0,0,.08);
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 18px 35px rgba(0,0,0,.15);
+}
+
+/* =========================
+LEARNING SECTION
+========================= */
+
+.section-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.learning-card{
+  height:300px;
+}
+
+.progress-card{
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* =========================
+CIRCLE PROGRESS
+========================= */
+
+.circle-progress{
+  width:160px;
+  height:160px;
+  border-radius:50%;
+  background:conic-gradient(#7c3aed 0deg 259deg,#e5e7eb 259deg 360deg);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.circle-inner{
+  width:125px;
+  height:125px;
+  border-radius:50%;
+  background:white;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+.circle-inner h2{
+  margin:0;
+  font-size:32px;
+}
+
+/* =========================
+SUBJECTS
+========================= */
+
+.subject-card{
+  height:300px;
+  overflow-y:auto;
+  padding-right:10px;
+}
+
+.subject-card::-webkit-scrollbar{
+  width:6px;
+}
+
+.subject-card::-webkit-scrollbar-thumb{
+  background:#7c3aed;
+  border-radius:20px;
+}
+
+.subject-btn{
+  width:100%;
+  padding:14px;
+  margin-bottom:12px;
+  border:none;
+  border-radius:12px;
+  background:#f5f7ff;
+  font-weight:700;
+  cursor:pointer;
+  text-align:left;
+}
+
+.subject-btn:hover{
+  background:#e9e5ff;
+}
+
+/* =========================
+TASKS
+========================= */
+
+.task-card{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.task-card label{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- =========================
+FRAMER BACKGROUND
+========================= -->
+<div class="bg">
+  <iframe src="https://right-kiwi-082451.framer.app"></iframe>
+</div>
+
+<!-- =========================
+PAGE CONTAINER
+========================= -->
+<div class="container">
+
+  <!-- Sidebar -->
+  <div id="sidebar"></div>
+
+  <!-- Main Content -->
+  <div class="main">
+
+    <!-- Header -->
+    <div class="header">
+      <h1>Welcome back, Dharshini 👋</h1>
+      <button class="btn">Create Room</button>
+    </div>
+
+    <!-- Statistics -->
+    <h2>Statistics</h2>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>Active Rooms</h3>
+        <p>3 Rooms</p>
+      </div>
+
+      <div class="card">
+        <h3>Quizzes Done</h3>
+        <p>12 Completed</p>
+      </div>
+
+      <div class="card">
+        <h3>Study Streak</h3>
+        <p>7 Days 🔥</p>
+      </div>
+
+    </div>
+
+    <!-- Rooms -->
+    <h2 style="margin-top:25px">My Rooms</h2>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>MCA Warriors</h3>
+        <p>5 Members</p>
+      </div>
+
+      <div class="card">
+        <h3>DBMS Squad</h3>
+        <p>4 Members</p>
+      </div>
+
+      <div class="card">
+        <h3>Java Legends</h3>
+        <p>6 Members</p>
+      </div>
+
+    </div>
+
+    <!-- Learning -->
+    <h2 style="margin-top:25px">Learning Overview</h2>
+
+    <div class="section-grid">
+
+      <!-- Progress -->
+      <div class="card learning-card progress-card">
+
+        <div class="circle-progress">
+          <div class="circle-inner">
+            <h2>72%</h2>
+            <p>Overall</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Subjects -->
+      <div>
+
+        <h2 style="margin-top:-48px">Your Subjects</h2>
+
+        <div class="card subject-card">
+
+          <button class="subject-btn" onclick="openSubject('Java')">📘 Java</button>
+          <button class="subject-btn" onclick="openSubject('DBMS')">🗄️ DBMS</button>
+          <button class="subject-btn" onclick="openSubject('Web')">🌐 Web Technology</button>
+          <button class="subject-btn" onclick="openSubject('DS')">💻 Data Structures</button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Tasks -->
+    <h2 style="margin-top:25px">Today's Tasks</h2>
+
+    <div class="card task-card">
+
+      <label><input type="checkbox"> SQL Queries</label>
+      <label><input type="checkbox"> Java OOP</label>
+      <label><input type="checkbox"> DBMS Revision</label>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- =========================
+JAVASCRIPT
+========================= -->
+
+<script>
+
+// Load Sidebar
+fetch("sidebar.html")
+.then(response => response.text())
+.then(data => {
+  document.getElementById("sidebar").innerHTML = data;
+});
+
+// Open Subject Page
+function openSubject(subject){
+  window.location.href = "subject.html?name=" + subject;
+}
+
+</script>
+
+</body>
+</html>

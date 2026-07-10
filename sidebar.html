@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Sidebar</title>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+
+<style>
+
+
+*{
+    box-sizing:border-box;
+}
+
+
+
+body{
+
+    margin:0;
+
+    font-family:'Inter',sans-serif;
+
+}
+
+
+
+
+
+/* SIDEBAR */
+
+.sidebar{
+
+
+    width:250px;
+
+
+    height:100vh;
+
+
+    background:
+
+    linear-gradient(
+        135deg,
+        #00d4ff,
+        #7c3aed
+    );
+
+
+    color:white;
+
+
+    padding:20px;
+
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+    position:fixed;
+
+
+    left:0;
+
+
+    top:0;
+
+
+}
+
+
+
+
+
+
+.logo{
+
+
+    font-size:22px;
+
+
+    font-weight:800;
+
+
+    margin-bottom:35px;
+
+
+}
+
+
+
+
+
+.nav-item{
+
+
+    text-decoration:none;
+
+
+    color:white;
+
+
+    padding:13px;
+
+
+    border-radius:12px;
+
+
+    margin-bottom:10px;
+
+
+    font-weight:600;
+
+
+    cursor:pointer;
+
+
+    transition:.3s;
+
+
+    display:block;
+
+
+}
+
+
+
+
+.nav-item:hover{
+
+
+    background:
+
+    rgba(255,255,255,.18);
+
+
+    transform:translateX(6px);
+
+
+}
+
+
+
+
+.active{
+
+
+    background:
+
+    rgba(255,255,255,.25);
+
+
+}
+
+
+
+
+
+
+
+.small{
+
+
+    margin-top:auto;
+
+
+    font-size:12px;
+
+
+    opacity:.8;
+
+
+}
+
+
+
+
+
+</style>
+
+</head>
+
+
+
+
+<body>
+
+
+
+
+<div class="sidebar">
+
+
+
+<div class="logo">
+
+📚 StudyRooms
+
+</div>
+
+
+
+
+
+<a class="nav-item active" onclick="goPage('index.html')">
+
+🏠 Dashboard
+
+</a>
+
+
+
+
+
+<a class="nav-item" onclick="goPage('rooms.html')">
+
+👥 My Rooms
+
+</a>
+
+
+
+
+
+<a class="nav-item" onclick="goPage('quiz.html')">
+
+📝 Quizzes
+
+</a>
+
+
+
+
+
+<a class="nav-item" onclick="goPage('leaderboard.html')">
+
+🏆 Leaderboard
+
+</a>
+
+
+
+
+
+<a class="nav-item" onclick="goPage('challenge.html')">
+
+🎯 Challenges
+
+</a>
+
+
+
+
+
+<a class="nav-item" onclick="goPage('settings.html')">
+
+⚙️ Settings
+
+</a>
+
+
+
+
+
+
+
+<div class="small">
+
+Build your future 🚀
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<script>
+
+
+// sidebar navigation
+
+
+function goPage(page){
+
+    window.location.href = page;
+
+}
+
+
+
+
+// highlight current page
+
+
+let current = 
+window.location.pathname.split("/").pop();
+
+
+
+let links =
+document.querySelectorAll(".nav-item");
+
+
+
+links.forEach(link=>{
+
+
+    if(link.getAttribute("onclick")
+    ?.includes(current)){
+
+
+        link.classList.add("active");
+
+
+    }
+
+
+});
+
+</script>
+</body>
+
+</html>

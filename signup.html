@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sign Up</title>
+
+
+<style>
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    overflow:hidden;
+}
+
+
+.hero {
+    position:relative;
+    width:100%;
+    height:100vh;
+}
+
+
+.hero iframe {
+
+    position:absolute;
+    top:0;
+    left:-100px;
+
+    width:100%;
+    height:100%;
+
+    border:none;
+}
+
+
+
+.signup-box {
+
+
+    position:absolute;
+
+    top:50%;
+    right:13%;
+
+    transform:translateY(-50%);
+
+
+    width:320px;
+
+    padding:40px;
+
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,0.2);
+
+    border-radius:28px;
+
+
+    box-shadow:
+    0 8px 32px rgba(0,0,0,.25);
+
+
+    z-index:10;
+
+}
+
+
+
+.signup-box h2 {
+
+text-align:center;
+
+color:#00d4ff;
+
+margin-bottom:30px;
+
+}
+
+
+
+.signup-box input {
+
+
+width:100%;
+
+padding:15px;
+
+margin-bottom:15px;
+
+
+border-radius:14px;
+
+border:1px solid rgba(0,212,255,.6);
+
+
+background:rgba(255,255,255,.1);
+
+
+color:#034a58;
+
+
+outline:none;
+
+
+box-sizing:border-box;
+
+}
+
+
+
+.signup-box input::placeholder{
+
+color:#034a58;
+
+}
+
+
+
+.signup-box button {
+
+
+width:100%;
+
+padding:15px;
+
+
+border:none;
+
+border-radius:14px;
+
+
+background:linear-gradient(
+135deg,
+#00d4ff,
+#7c3aed
+);
+
+
+color:white;
+
+font-size:16px;
+
+font-weight:bold;
+
+
+cursor:pointer;
+
+}
+
+
+
+.signup-box button:hover{
+
+transform:translateY(-3px);
+
+}
+
+
+
+.links{
+
+text-align:center;
+
+margin-bottom:20px;
+
+}
+
+
+.links a{
+
+color:#034a58;
+
+text-decoration:none;
+
+}
+
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="hero">
+
+
+<iframe
+
+src="https://my.spline.design/roomgirlworkingcopy-OSnGbbaYS9tycLhOqEVkumIY/">
+
+</iframe>
+
+
+
+<div class="signup-box">
+
+
+<h2>Create Account</h2>
+
+
+
+<input
+
+id="username"
+
+type="text"
+
+placeholder="Username">
+
+
+
+<input
+
+id="email"
+
+type="email"
+
+placeholder="Email Address">
+
+
+
+<input
+
+id="password"
+
+type="password"
+
+placeholder="Password">
+
+
+
+<input
+
+id="confirmPassword"
+
+type="password"
+
+placeholder="Confirm Password">
+
+
+
+
+
+<div class="links">
+
+<a href="index.html">
+
+Already have account? Login
+
+</a>
+
+</div>
+
+
+
+
+<button id="signupBtn">
+
+Create Account
+
+</button>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<script type="module">
+
+
+// Firebase imports
+
+import { initializeApp }
+
+from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+
+
+
+import {
+
+getAuth,
+
+createUserWithEmailAndPassword
+
+}
+
+from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
+
+
+
+
+// Firebase config
+
+const firebaseConfig = {
+
+
+apiKey: "AIzaSyCGDCz4evjpnzhgFoSpMkZxUDWLsXGucGU",
+
+authDomain: "grow-together-b7ffe.firebaseapp.com",
+
+projectId: "grow-together-b7ffe",
+
+storageBucket: "grow-together-b7ffe.firebasestorage.app",
+
+messagingSenderId: "555412003132",
+
+appId: "1:555412003132:web:837fee4ff53e79facfa639"
+
+
+};
+
+
+
+
+// Initialize
+
+const app = initializeApp(firebaseConfig);
+
+
+const auth = getAuth(app);
+
+
+
+
+
+// Button action
+
+
+document
+.getElementById("signupBtn")
+.addEventListener("click",()=>{
+
+
+const username =
+document.getElementById("username").value;
+
+
+
+const email =
+document.getElementById("email").value;
+
+
+
+const password =
+document.getElementById("password").value;
+
+
+
+const confirmPassword =
+document.getElementById("confirmPassword").value;
+
+
+
+
+
+if(password !== confirmPassword){
+
+alert("Passwords are not matching");
+
+return;
+
+}
+
+
+
+
+if(password.length < 6){
+
+alert("Password must be at least 6 characters");
+
+return;
+
+}
+
+
+
+
+
+
+createUserWithEmailAndPassword(
+
+auth,
+
+email,
+
+password
+
+)
+
+
+.then((userCredential)=>{
+
+
+console.log(userCredential.user);
+
+
+
+alert("Account created successfully 🎉");
+
+
+
+// go login page
+
+window.location.href="index.html";
+
+
+
+})
+
+
+
+.catch((error)=>{
+
+
+alert(error.message);
+
+
+});
+
+
+
+});
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
